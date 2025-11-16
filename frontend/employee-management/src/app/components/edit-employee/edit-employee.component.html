@@ -1,0 +1,16 @@
+<div class="container mt-4">
+  <h2 class="text-center mb-4">Edit Employee</h2>
+
+  <!-- 🔥 Loading fix -->
+  <ng-container *ngIf="!isLoading; else loading">
+    <app-employee-form 
+      [employeeData]="employee" 
+      (formSubmit)="onFormSubmit($event)">
+    </app-employee-form>
+  </ng-container>
+
+  <ng-template #loading>
+    <p>Loading employee details...</p>
+  </ng-template>
+
+</div>

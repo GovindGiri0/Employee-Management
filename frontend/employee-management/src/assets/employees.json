@@ -1,0 +1,5 @@
+[
+  { "id": 1, "name": "Ravi Kumar", "position": "Frontend Developer", "department": "IT", "salary": 50000 },
+  { "id": 2, "name": "Neha Sharma", "position": "Backend Developer", "department": "IT", "salary": 60000 },
+  { "id": 3, "name": "Amit Patel", "position": "UI/UX Designer", "department": "Design", "salary": 45000 }
+]

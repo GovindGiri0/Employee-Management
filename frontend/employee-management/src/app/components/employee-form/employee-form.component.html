@@ -1,0 +1,46 @@
+<div class="form-container">
+
+  <h2 class="title">{{ employeeData ? 'Update Employee' : 'Add Employee' }}</h2>
+
+  <form [formGroup]="employeeForm" (ngSubmit)="onSubmit()">
+
+    <mat-form-field appearance="outline" class="full-field">
+      <mat-label>Full Name</mat-label>
+      <input matInput formControlName="name" />
+      <mat-error *ngIf="employeeForm.get('name')?.hasError('required')">
+        Name is required
+      </mat-error>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="full-field">
+      <mat-label>Position</mat-label>
+      <input matInput formControlName="position" />
+      <mat-error *ngIf="employeeForm.get('position')?.hasError('required')">
+        Position is required
+      </mat-error>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="full-field">
+      <mat-label>Department</mat-label>
+      <input matInput formControlName="department" />
+      <mat-error *ngIf="employeeForm.get('department')?.hasError('required')">
+        Department is required
+      </mat-error>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="full-field">
+      <mat-label>Salary</mat-label>
+      <input matInput type="number" formControlName="salary" />
+      <mat-error *ngIf="employeeForm.get('salary')?.hasError('min')">
+        Salary must be at least 1000
+      </mat-error>
+    </mat-form-field>
+
+    <button mat-raised-button color="primary" type="submit" class="btn-save"
+      [disabled]="employeeForm.invalid">
+      {{ employeeData ? 'Update Employee' : 'Save Employee' }}
+    </button>
+
+  </form>
+
+</div>
